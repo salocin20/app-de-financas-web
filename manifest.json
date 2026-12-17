@@ -1,0 +1,26 @@
+{
+  "background_color": "#faf9f6",
+  "description": "Suas finanças num lugar só: faturas, boletos, cofrinho e objetivo.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "assets/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "assets/icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "App de Finanças",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "Finanças",
+  "start_url": ".",
+  "theme_color": "#14532d"
+}
