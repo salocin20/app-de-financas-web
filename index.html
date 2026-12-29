@@ -1103,11 +1103,11 @@
               </select>
               <div id="cParteValorWrap" style="display:none">
                 <label for="cParteValor">Parte da outra pessoa (R$)</label>
-                <input id="cParteValor" inputmode="decimal" placeholder="0,00" />
+                <input id="cParteValor" inputmode="decimal" placeholder="0,00" disabled />
               </div>
               <div id="cPartePctWrap" style="display:none">
                 <label for="cPartePct">Porcentagem da parte da outra pessoa (%)</label>
-                <input id="cPartePct" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="Ex.: 30" />
+                <input id="cPartePct" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="Ex.: 30" disabled />
               </div>
               <div id="cOutraWrap" style="display:none">
                 <label for="cOutra">Nome de quem paga a outra parte</label>
@@ -1383,11 +1383,11 @@
                 </select>
                 <div id="lancSplitValorWrap" style="display:none">
                   <label for="lancSplitValor">Valor da parte dela (R$)</label>
-                  <input id="lancSplitValor" inputmode="decimal" placeholder="0,00" />
+                  <input id="lancSplitValor" inputmode="decimal" placeholder="0,00" disabled />
                 </div>
                 <div id="lancSplitPctWrap" style="display:none">
                   <label for="lancSplitPct">Porcentagem da parte dela (%)</label>
-                  <input id="lancSplitPct" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="Ex.: 30" />
+                  <input id="lancSplitPct" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="Ex.: 30" disabled />
                 </div>
                 <p class="help">A parte dela entra no “Quem me deve” (no mês deste lançamento) sem mudar o valor do lançamento.</p>
               </div>
@@ -4938,6 +4938,10 @@
         var v = $("cParte").value;
         $("cParteValorWrap").style.display = v === "outro" ? "block" : "none";
         $("cPartePctWrap").style.display = v === "percentual" ? "block" : "none";
+        // Campo de divisão fora de uso fica disabled: escondido e inválido
+        // (ex.: porcentagem 0), ele barraria o submit em silêncio.
+        $("cParteValor").disabled = v !== "outro";
+        $("cPartePct").disabled = v !== "percentual";
         $("cOutraWrap").style.display = (v === "tudo") ? "none" : "block";
         if(v === "tudo") $("cOutra").value = "";
         atualizarResumoCompra();
@@ -8402,8 +8406,9 @@
             : cabecaEd.minha === 0 ? "nada"
             : cabecaEd.minha === Math.floor(cabecaEd.valor / 2) ? "metade" : "outro";
           $("cParteValor").value = moneyInputVal(Math.max(0, cabecaEd.valor - cabecaEd.minha));
-          $("cPartePct").value = cabecaEd.valor > 0
-            ? Math.round((cabecaEd.valor - cabecaEd.minha) / cabecaEd.valor * 100) : "";
+          var pctEd = cabecaEd.valor > 0
+            ? Math.round((cabecaEd.valor - cabecaEd.minha) / cabecaEd.valor * 100) : 0;
+          $("cPartePct").value = pctEd > 0 ? pctEd : "";
           $("cOutra").value = cabecaEd.outra || "";
           $("compraSplitBox").open = cabecaEd.minha < cabecaEd.valor;
           atualizarParteCompra();
@@ -10359,6 +10364,10 @@
           ligado && $("lancSplitModo").value === "valor" ? "block" : "none";
         $("lancSplitPctWrap").style.display =
           ligado && $("lancSplitModo").value === "percentual" ? "block" : "none";
+        // Mesmo cuidado da fatura: campo de divisão fora de uso fica
+        // disabled para não barrar o submit em silêncio.
+        $("lancSplitValor").disabled = !(ligado && $("lancSplitModo").value === "valor");
+        $("lancSplitPct").disabled = !(ligado && $("lancSplitModo").value === "percentual");
         var resumo = $("lancSplitResumo");
         if(!saida){
           resumo.textContent = $("lancSplitOn").checked
